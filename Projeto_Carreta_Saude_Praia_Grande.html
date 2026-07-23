@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Carreta da Saúde da Mulher – Praia Grande/SP</title>
+<style>
+  :root {
+    /* Cores da ONG DCM (Opção Clara / Lilás) */
+    --bd: #6b46c1; /* Roxo Escuro */
+    --bm: #9f7aea; /* Lilás suave (Substitui o vermelho/magenta forte) */
+    --bl: #e9d8fd; /* Lilás bem claro */
+    --bp: #faf5ff; /* Fundo suave */
+    --gd: #d53f8c; /* Rosa escuro para destaques */
+    --gl: #fed7e2; /* Rosa claro */
+    --gray: #f7fafc; 
+    --or: #ed8936; /* Laranja suave */
+    --white: #fff; 
+    --text: #2d3748;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; font-size: 11pt; color: var(--text); background:#f5f7fa; }
+
+  /* ── CABEÇALHO ── */
+  .site-header { background: var(--bd); color: #fff; padding: 18px 32px 0; }
+  .site-header h1 { font-size: 16pt; font-weight: bold; }
+  .site-header p  { font-size: 10pt; color: #BDD7EE; margin-top: 4px; }
+
+  /* ── ABAS ── */
+  .tab-bar { 
+    display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; 
+    padding: 12px 32px 0; background: var(--bd); 
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 8px 14px; background: rgba(255,255,255,0.15); color: #fff;
+    border: none; border-radius: 6px 6px 0 0; cursor: pointer; font: 10pt Arial;
+    transition: background .2s; white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.28); }
+  .tab-btn.active { background: #fff; color: var(--bd); font-weight: bold; }
+
+  /* ── CONTEÚDO ── */
+  .tab-content { display: none; padding: 32px; max-width: 1100px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* ── TIPOGRAFIA DO PROJETO ── */
+  .doc h1 { font-size: 14pt; font-weight: bold; color: #fff; background: var(--bd);
+             padding: 8px 14px; margin: 28px 0 8px; border-radius: 4px; }
+  .doc h2 { font-size: 12pt; font-weight: bold; color: var(--bd); margin: 20px 0 6px;
+             border-bottom: 2px solid var(--bm); padding-bottom: 4px; }
+  .doc h3 { font-size: 11pt; font-weight: bold; color: var(--bm); margin: 16px 0 4px; }
+  .doc p  { text-align: justify; line-height: 1.7; margin: 8px 0; }
+  .doc ul { list-style: disc; padding-left: 24px; }
+  .doc ul li { margin: 5px 0; line-height: 1.6; }
+
+  /* ── CAPA ── */
+  .cover { text-align: center; padding: 40px 0 30px; }
+  .cover .tag { display: inline-block; background: var(--bm); color: #fff;
+                font-size: 18pt; font-weight: bold; padding: 10px 32px;
+                border-radius: 6px; margin: 10px 0; }
+  .cover .title { font-size: 26pt; font-weight: bold; color: var(--bd); margin: 8px 0; }
+  .cover .sub   { font-size: 13pt; color: #444; margin: 6px 0; }
+  .cover .kpis  { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
+  .cover .kpi   { background: var(--bd); color: #fff; padding: 14px 24px;
+                  border-radius: 8px; min-width: 160px; text-align: center; }
+  .cover .kpi-val { font-size: 14pt; font-weight: bold; display: block; margin-top: 4px; }
+
+  /* ── TABELAS ── */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 10pt; }
+  th, td { border: 1px solid #ccc; padding: 7px 10px; vertical-align: top; }
+  th { background: var(--bm); color: #fff; font-weight: bold; text-align: center; }
+  .tbl-title td { background: var(--bd); color: #fff; font-weight: bold;
+                  text-align: center; font-size: 11pt; padding: 9px; }
+  tr.alt0 td { background: var(--gray); }
+  tr.alt1 td { background: #fff; }
+  tr.total td { background: var(--gd); color: #fff; font-weight: bold; }
+  tr.subtot td { background: var(--bd); color: #fff; font-weight: bold; }
+  .td-label { background: var(--bl); font-weight: bold; color: var(--bd); white-space: nowrap; }
+  .td-label2 { background: #9DC3E6; font-weight: bold; color: var(--bd); }
+  .td-green { background: var(--gl); font-weight: bold; color: var(--gd); text-align: center; }
+  .td-center { text-align: center; }
+
+  /* ── ABAS EXCEL ── */
+  .xls-section { margin-bottom: 32px; }
+  .xls-title { background: var(--bd); color: #fff; font-weight: bold; font-size: 12pt;
+               padding: 10px 14px; border-radius: 4px 4px 0 0; }
+  .xls-sub { background: var(--bm); color: #fff; font-size: 10pt;
+             padding: 6px 14px; margin-bottom: 8px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+              gap: 12px; margin: 16px 0; }
+  .kpi-card { border-radius: 6px; overflow: hidden; }
+  .kpi-card .kpi-lbl { padding: 6px 12px; color: #fff; font-size: 9pt; font-weight: bold; }
+  .kpi-card .kpi-num { padding: 8px 12px; background: var(--gray); font-size: 13pt;
+                       font-weight: bold; color: var(--bd); text-align: center; }
+  .yellow-cell { background: #FFFF00 !important; font-weight: bold; text-align: center; }
+  .note { font-size: 9pt; background: var(--gray); padding: 6px 10px;
+          border-left: 4px solid var(--bm); margin: 4px 0; }
+
+  /* ── RESPONSIVIDADE (MOBILE & TABLET) ── */
+  @media (max-width: 768px) {
+    body { font-size: 10pt; }
+    .site-header { padding: 16px; }
+    .site-header h1 { font-size: 13pt; line-height: 1.3; }
+    .site-header p { font-size: 9pt; }
+    .tab-bar { padding: 12px 16px 0; }
+    .tab-content { padding: 16px; }
+    .cover .title { font-size: 18pt; }
+    .cover .tag { font-size: 12pt; padding: 8px 16px; }
+    .cover .kpis { flex-direction: column; gap: 8px; }
+    .cover .kpi { min-width: 100%; padding: 10px 16px; }
+    .cover .kpi-val { font-size: 12pt; }
+    
+    /* Tabelas responsivas com scroll horizontal */
+    table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; font-size: 9pt; }
+    th, td { padding: 6px 8px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .tab-bar, .site-header { display: none; }
+    .tab-content { display: block !important; page-break-before: always; }
+    .tab-content:first-of-type { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-header" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-bottom: 18px;">
+  <div>
+    <h1>Projeto Carreta da Saúde da Mulher &nbsp;|&nbsp; Praia Grande/SP</h1>
+    <p>Emenda Parlamentar &nbsp;·&nbsp; R$&nbsp;4.000.000,00 &nbsp;·&nbsp; Prazo: 6 meses &nbsp;·&nbsp; Meta: 6.370 atendimentos</p>
+  </div>
+  <div style="background: #fff; color: var(--bd); padding: 8px 24px; border-radius: 8px; font-weight: bold; font-size: 16pt; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 8px;">
+    <!-- Logo placeholder using text and generic shape -->
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--bm);">
+      <path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.4 0 5.246-5.256 5.246-11.5A5.5 5.5 0 0 0 12 4c-2.895 0-5.246 2.463-5.246 5.5C6.754 15.744 9.6 21 12 21Z"></path>
+    </svg>
+    ONG DCM
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('projeto',this)">📄 Projeto Completo</button>
+  <button class="tab-btn" onclick="showTab('resumo',this)">📊 Resumo Executivo</button>
+  <button class="tab-btn" onclick="showTab('metas',this)">🎯 Metas de Atendimento</button>
+  <button class="tab-btn" onclick="showTab('orcamento',this)">💰 Orçamento</button>
+  <button class="tab-btn" onclick="showTab('desembolso',this)">📅 Desembolso Financeiro</button>
+  <button class="tab-btn" onclick="showTab('monitoramento',this)">📈 Monitoramento</button>
+  <button class="tab-btn" onclick="showTab('equipe',this)">👥 Equipe Técnica</button>
+  <button class="tab-btn" onclick="showTab('specs',this)">🔧 Especificações Técnicas</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 1 – PROJETO COMPLETO
+     ══════════════════════════════════════════════════════════════ -->
+<div id="projeto" class="tab-content active doc">
+
+  <div class="cover">
+    <p class="sub">PROJETO DE EXECUÇÃO</p>
+    <h1 class="title" style="display:block;text-align:center;background:none;color:var(--bd);padding:0;margin:6px 0;">CARRETA DA SAÚDE DA MULHER</h1>
+    <div class="tag">Emenda Parlamentar – R$ 4.000.000,00</div>
+    <p class="sub" style="margin-top:16px;font-size:13pt;font-weight:bold;color:#444;">Município de Praia Grande – SP</p>
+    <p class="sub">Serviços: Ginecologia&nbsp;|&nbsp;Ultrassom&nbsp;|&nbsp;Mamografia</p>
+    <p class="sub" style="font-size:10pt;color:#555;">Unidade Móvel: Semirreboque 15,00 m &nbsp;|&nbsp; 2 Consultórios &nbsp;|&nbsp; Mamógrafo Aurora &nbsp;|&nbsp; 2 Ultrassons Alfamed</p>
+    <div class="kpis">
+      <div class="kpi" style="background:var(--bd)"><span style="font-size:9pt;">Valor Total</span><span class="kpi-val">R$ 4.000.000,00</span></div>
+      <div class="kpi" style="background:var(--bm)"><span style="font-size:9pt;">Duração</span><span class="kpi-val">6 meses</span></div>
+      <div class="kpi" style="background:var(--gd)"><span style="font-size:9pt;">Total Atendimentos</span><span class="kpi-val">6.370</span></div>
+      <div class="kpi" style="background:var(--bm)"><span style="font-size:9pt;">Custo Médio/Atend.</span><span class="kpi-val">R$ 627,94</span></div>
+    </div>
+    <p style="color:#777;margin-top:20px;font-size:10pt;">Praia Grande/SP &nbsp;|&nbsp; Junho de 2026</p>
+  </div>
+
+  <h1>1. IDENTIFICAÇÃO DO PROJETO</h1>
+  <table>
+    <tr class="tbl-title"><td colspan="2">IDENTIFICAÇÃO DO PROJETO</td></tr>
+    <tr class="alt0"><td class="td-label">Programa</td><td>Carreta da Saúde da Mulher – Praia Grande/SP</td></tr>
+    <tr class="alt1"><td class="td-label2">Emenda Parlamentar</td><td>Emenda Parlamentar – R$ 4.000.000,00</td></tr>
+    <tr class="alt0"><td class="td-label">Município Beneficiário</td><td>Praia Grande – SP</td></tr>
+    <tr class="alt1"><td class="td-label2">Prazo de Execução</td><td>6 (seis) meses</td></tr>
+    <tr class="alt0"><td class="td-label">Início Previsto</td><td>1 mês após a liberação dos recursos</td></tr>
+    <tr class="alt1"><td class="td-label2">Objeto</td><td>Oferta de serviços de ginecologia, ultrassom e mamografia por meio de unidade móvel de saúde (carreta)</td></tr>
+    <tr class="alt0"><td class="td-label">Público-Alvo</td><td>Mulheres residentes em Praia Grande/SP, com prioridade para a faixa etária de 25 a 69 anos</td></tr>
+    <tr class="alt1"><td class="td-label2">Responsável pelo Projeto</td><td>Prefeitura Municipal de Praia Grande/SP</td></tr>
+    <tr class="alt0"><td class="td-label">Unidade Móvel</td><td>Semirreboque Saúde da Mulher – 15,00 m × 2,60 m × 4,20 m</td></tr>
+  </table>
+
+  <h1>2. APRESENTAÇÃO E JUSTIFICATIVA</h1>
+  <p>O presente projeto visa executar ações de saúde preventiva e diagnóstica voltadas às mulheres residentes no município de Praia Grande, Estado de São Paulo, por meio da operação de uma Carreta da Saúde da Mulher. Trata-se de um semirreboque de 15 metros de comprimento, totalmente equipado com tecnologia de ponta para a realização de consultas ginecológicas, ultrassonografias e mamografias, possibilitando acesso qualificado a serviços especializados diretamente nos bairros do município.</p>
+  <p>Praia Grande conta com população estimada de aproximadamente 330.000 habitantes, dos quais cerca de 165.000 são mulheres. Dados do IBGE e do Ministério da Saúde indicam que a detecção precoce de cânceres ginecológicos e mamários é fundamental para a redução da mortalidade feminina. A utilização de uma unidade móvel de alto padrão técnico é uma estratégia comprovada para ampliar o acesso aos serviços de saúde, especialmente em áreas de maior vulnerabilidade socioeconômica.</p>
+  <p>A unidade proposta conta com dois consultórios ginecológicos independentes, sala de mamografia com mamógrafo digitalizável, consultório dedicado para ultrassonografia com dois aparelhos, sala de coleta, recepção climatizada e banheiro com acessibilidade para PcD, garantindo um atendimento completo, humanizado e seguro.</p>
+
+  <h1>3. OBJETIVOS</h1>
+  <h2>3.1 Objetivo Geral</h2>
+  <p>Ampliar o acesso das mulheres do município de Praia Grande a serviços preventivos e diagnósticos de saúde, por meio da oferta qualificada de consultas ginecológicas, ultrassonografias e mamografias em unidade móvel de saúde (Semirreboque 15 m), com execução de emenda parlamentar no valor de R$ 4.000.000,00 em 6 meses.</p>
+  <h2>3.2 Objetivos Específicos</h2>
+  <ul>
+    <li>Realizar 1.820 consultas ginecológicas nos 2 consultórios equipados com maca ginecológica, colposcópio digital DYSIS e bisturi elétrico.</li>
+    <li>Realizar 2.275 ultrassonografias (transvaginais, abdominais e obstétricas) utilizando os 2 aparelhos Alfamed com probes multifuncionais.</li>
+    <li>Realizar 2.275 mamografias com o Mamógrafo Aurora 24×30 KSM, processamento via Digitalizador CR e Impressora DRY.</li>
+    <li>Garantir a emissão de laudos em até 15 dias úteis após a realização de cada exame.</li>
+    <li>Atingir taxa de satisfação dos usuários igual ou superior a 85%.</li>
+    <li>Executar 100% do recurso financeiro dentro do prazo de 6 meses.</li>
+  </ul>
+
+  <h1>4. PÚBLICO-ALVO</h1>
+  <p>O projeto é destinado às mulheres residentes no município de Praia Grande/SP, com prioridade para:</p>
+  <ul>
+    <li>Mulheres de 25 a 64 anos para consultas ginecológicas, colposcopia e rastreio de HPV/colo uterino.</li>
+    <li>Mulheres a partir de 40 anos para mamografia de rastreamento (protocolo INCA/MS).</li>
+    <li>Gestantes em qualquer faixa etária para ultrassonografia obstétrica.</li>
+    <li>Mulheres em situação de vulnerabilidade socioeconômica com acesso restrito a serviços privados.</li>
+    <li>Mulheres encaminhadas pela rede básica de saúde municipal (UBSs e ESF).</li>
+    <li>Pessoas com deficiência física, contempladas pela plataforma de acessibilidade ORTOBRAS instalada na unidade móvel.</li>
+  </ul>
+  <p>O agendamento será realizado por meio das Unidades Básicas de Saúde (UBSs) e Estratégia Saúde da Família (ESF), garantindo integração com a rede de atenção primária.</p>
+
+  <h1>5. DESCRIÇÃO TÉCNICA DA UNIDADE MÓVEL</h1>
+  <h2>5.1 Especificações Físicas e Estruturais</h2>
+  <p>A unidade móvel é composta por um semirreboque tipo Saúde da Mulher, com as seguintes dimensões e características estruturais:</p>
+  <ul>
+    <li>Comprimento total: 15,00 metros.</li>
+    <li>Largura externa: 2,60 metros.</li>
+    <li>Altura do baú: 4,20 metros (do chão ao teto).</li>
+    <li>Estrutura em aço galvanizado com revestimento externo em chapa de liga de alumínio (mín. 1 mm).</li>
+    <li>Revestimento interno em painéis de ACM 3 mm (branco) com isolamento termoacústico em poliestireno de média densidade.</li>
+    <li>Piso em compensado naval 15 mm com revestimento em alumínio xadrez.</li>
+    <li>Dois eixos com suspensão pneumática independente para absorção de vibrações e nivelamento automático.</li>
+    <li>Compatível com cavalos mecânicos (truck) rodoviários 4×2 e 6×2.</li>
+    <li>04 pés de apoio tipo sapatas de nivelamento (2 frontais + 2 traseiros) para estabilização em atendimento.</li>
+  </ul>
+
+  <h2>5.2 Ambientes Internos e Configuração</h2>
+  <p>A unidade é dividida em 7 ambientes funcionais, todos climatizados individualmente com ar-condicionado Split, revestidos em ACM branco de fácil higienização e iluminação LED:</p>
+  <table>
+    <tr class="tbl-title"><td colspan="4">AMBIENTES INTERNOS DA UNIDADE MÓVEL</td></tr>
+    <tr><th>Ambiente</th><th>Qtd</th><th>Climatização</th><th>Equipamentos e Mobiliário</th></tr>
+    <tr class="alt0"><td class="td-label">Sala de Mamografia</td><td class="td-center">1</td><td class="td-center">Split 18.000 BTU</td><td>Mamógrafo Aurora 24×30 KSM, Impressora DRY, Digitalizador CR, cuba em inox, trocador, display álcool gel</td></tr>
+    <tr class="alt1"><td class="td-label2">Consultório Ginecológico 01</td><td class="td-center">1</td><td class="td-center">Split 12.000 BTU</td><td>Maca ginecológica, mocho, mesa retrátil, cadeira rodízio, cuba de canto, escada 2 degraus, lixeira, cadeira empalhácel</td></tr>
+    <tr class="alt0"><td class="td-label">Consultório Ginecológico 02</td><td class="td-center">1</td><td class="td-center">Split 12.000 BTU</td><td>Maca ginecológica, mocho, mesa retrátil, cadeira rodízio, cuba de canto, escada 2 degraus, lixeira, cadeira empalhável</td></tr>
+    <tr class="alt1"><td class="td-label2">Consultório Ginecologia e Ultrassom</td><td class="td-center">1</td><td class="td-center">Split 18.000 BTU</td><td>2× Ultrassom Alfamed LCD 8,4'' com probes convexa (3C-A), linear (L741) e endocavitária (6V1), maca tubular, mocho, armário aéreo, impressora multifuncional</td></tr>
+    <tr class="alt0"><td class="td-label">Sala de Coleta</td><td class="td-center">1</td><td class="td-center">Split 12.000 BTU</td><td>Mobiliário com cuba inox, armário aéreo, cadeira empilhável, apoio de braço para coleta, lixeira</td></tr>
+    <tr class="alt1"><td class="td-label2">Recepção e Espera</td><td class="td-center">1</td><td class="td-center">Split 36.000 BTU</td><td>8 cadeiras empilháveis, TV 32 polegadas, 3 cadeiras rodízio, mesa rodízio, bebedouro</td></tr>
+    <tr class="alt0"><td class="td-label">Banheiro com Acessibilidade</td><td class="td-center">1</td><td class="td-center">Exaustor</td><td>Cuba com torneira bica alta, vaso sanitário, barras de apoio PcD, janela basculante, exaustor, kit higiene, lixeira inox</td></tr>
+  </table>
+
+  <h2>5.3 Equipamentos Médicos e Hospitalares</h2>
+  <table>
+    <tr class="tbl-title"><td colspan="5">EQUIPAMENTOS MÉDICOS E HOSPITALARES – UNIDADE MÓVEL</td></tr>
+    <tr><th>Nº</th><th>Equipamento</th><th>Especificação Técnica</th><th>Marca/Ref.</th><th>Qtd</th></tr>
+    <tr class="alt0"><td class="td-center td-label" style="white-space:nowrap;">1</td><td><strong>Mamógrafo Analógico Aurora 24×30 KSM</strong></td><td>Equipamento de mamografia de campo completo para rastreamento e diagnóstico</td><td class="td-center">IT 1</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">2</td><td><strong>Impressora DRY</strong></td><td>Impressão direta de imagens diagnósticas sem processo químico úmido</td><td class="td-center">Alfamed</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt0"><td class="td-center td-label">3</td><td><strong>Digitalizador CR (Computed Radiography)</strong></td><td>Leitura e digitalização de placas radiográficas para arquivo digital</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">4</td><td><strong>Ultrassom com Monitor LCD Touchscreen 8,4''</strong></td><td>Equipamento multifuncional com 3 tipos de probe: convexa (3C-A), linear (L741) e endocavitária (6V1). Bivolt.</td><td class="td-center">Alfamed</td><td class="td-center td-green">2</td></tr>
+    <tr class="alt0"><td class="td-center td-label">5</td><td><strong>Colposcópio Digital DYSIS</strong></td><td>Colposcópio digital de alta resolução para rastreamento cervical ampliado. Bivolt.</td><td class="td-center">DYSIS</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">6</td><td><strong>Bisturi Eletrônico Microprocessado</strong></td><td>Eletrocirurgia de alta precisão para procedimentos ginecológicos. Marca Precision/Deltronix.</td><td class="td-center">Deltronix</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt0"><td class="td-center td-label">7</td><td><strong>Pistola para Biópsia Pro-Mag Ultra</strong></td><td>Dispositivo semiautomático para biópsia de tecidos. Marca Argon.</td><td class="td-center">Argon</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">8</td><td><strong>Mesas Auxiliares Hospitalares em Inox</strong></td><td>Dimensões 40×60×80 cm. Para apoio em procedimentos clínicos.</td><td class="td-center">—</td><td class="td-center td-green">3</td></tr>
+    <tr class="alt0"><td class="td-center td-label">9</td><td><strong>Balança Eletrônica Antropométrica</strong></td><td>Balança digital com estadiômetro integrado para aferimento de peso e altura.</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">10</td><td><strong>Aparelho de Pressão Digital</strong></td><td>Com braçadeira padrão para adultos.</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt0"><td class="td-center td-label">11</td><td><strong>Estetoscópio (adulto e infantil)</strong></td><td>Uso clínico em consultas e triagem.</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt0"><td class="td-center td-label">12</td><td><strong>Termômetro Digital Infravermelho</strong></td><td>Medição sem contato. Uso em triagem e acolhimento.</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+  </table>
+
+  <h2>5.4 Infraestrutura Tecnológica e de Segurança</h2>
+  <ul>
+    <li><strong>Conectividade:</strong> rede Wi-Fi interna + conexão via 4G/5G e satélite, com cabeamento estruturado e pontos de rede em todos os ambientes.</li>
+    <li><strong>Sistema elétrico:</strong> quadro geral de distribuição (QDG), iluminação interna e externa em LED, luzes de emergência com bateria própria, extensão de 50 m para conexão à rede externa.</li>
+    <li><strong>Câmeras de segurança:</strong> conjunto externo de câmeras HD com visão noturna para monitoramento do entorno da unidade.</li>
+    <li><strong>Combate a incêndio:</strong> 2 extintores ABC 4 kg (pó químico seco, classes A, B e C).</li>
+    <li><strong>Comunicação visual:</strong> adesivagem externa em alta resolução com arte fornecida pelo contratante.</li>
+  </ul>
+
+  <h2>5.5 Acessibilidade e Inclusão</h2>
+  <ul>
+    <li>Plataforma elevatória ORTOBRAS (NBR 9.050 e NBR 15.655-1): acesso para cadeirantes e maca, acionamento hidráulico.</li>
+    <li>Banheiro com acessibilidade: cuba com torneira bica alta, barras de apoio PcD, vaso sanitário padrão.</li>
+    <li>Porta de acesso para maca tipo correr com duas folhas.</li>
+    <li>Piso antiderrapante em alumínio xadrez em toda a extensão da unidade.</li>
+  </ul>
+
+  <h2>5.6 Logística e Mobilidade</h2>
+  <ul>
+    <li>Toldo lateral tipo tenda em lona Durasol de alta resistência sobre toda a extensão da lateral direita.</li>
+    <li>Porta-palco lateral com abertura e fechamento hidráulico automatizado.</li>
+    <li>Avanço lateral com estrutura em alumínio extrudado, acionamento hidráulico por alavancas.</li>
+    <li>Bagageiros laterais passantes com fechamento em aço inoxidável, piso galvanizado e revestimento em chapa xadrez.</li>
+    <li>Impressão de arte gráfica de comunicação visual em plotagem de alta definição.</li>
+  </ul>
+
+  <h1>6. METODOLOGIA E FLUXO DE ATENDIMENTO</h1>
+  <h2>6.1 Modelo Operacional</h2>
+  <p>A Carreta da Saúde da Mulher percorrerá pontos estratégicos do município de Praia Grande, priorizando bairros com menor acesso a serviços especializados. A operação será de 5 dias úteis por semana, em dois turnos (manhã e tarde), com agendamento integrado à rede de atenção primária.</p>
+  <p>A conectividade 4G/5G e Wi-Fi integrada permite o funcionamento do sistema de agendamento online, prontuário eletrônico e transmissão de laudos em tempo real, garantindo continuidade do cuidado com a rede básica de saúde.</p>
+
+  <h2>6.2 Serviços Clínicos Realizados</h2>
+  <ul>
+    <li><strong>Consulta Ginecológica (2 consultórios, 20 atend./dia):</strong> anamnese, exame físico, coleta de Papanicolau, colposcopia digital (DYSIS), procedimentos com bisturi elétrico e biópsia (pistola Pro-Mag Ultra), orientações sobre saúde reprodutiva.</li>
+    <li><strong>Ultrassonografia (1 consultório dedicado, 2 aparelhos Alfamed, 25 exames/dia):</strong> US transvaginal (probe 6V1), pélvico abdominal (probe 3C-A), obstétrico e de mamas (probe L741), com geração de imagem digital e laudo médico.</li>
+    <li><strong>Mamografia Digital (sala dedicada, Mamógrafo Aurora 24×30 KSM, 25 exames/dia):</strong> exame bilateral em incidências CC e MLO, processamento via Digitalizador CR, impressão em Impressora DRY, laudo radiológico entregue em até 15 dias úteis.</li>
+  </ul>
+
+  <h2>6.3 Fluxo de Atendimento</h2>
+  <ul>
+    <li>Agendamento prévio via UBSs, ESF e central telefônica/aplicativo municipal.</li>
+    <li>Chegada e acolhimento na recepção climatizada (capacidade para 8 pacientes + triagem).</li>
+    <li>Triagem de enfermagem: aferimento de pressão, peso, altura e temperatura.</li>
+    <li>Encaminhamento ao ambiente específico (consultório, sala de US ou sala de mamografia).</li>
+    <li>Realização do procedimento pela equipe especializada.</li>
+    <li>Emissão de laudo e encaminhamento para a rede básica quando necessário.</li>
+  </ul>
+
+  <h1>7. CAPACIDADE OPERACIONAL E METAS DE ATENDIMENTO</h1>
+  <p>A capacidade diária foi dimensionada com base na configuração da unidade móvel: 2 consultórios ginecológicos (20 consultas/dia), 2 aparelhos de ultrassom (25 exames/dia) e 1 mamógrafo (25 mamografias/dia). O Mês 1 é dedicado ao planejamento. O Mês 2 opera com 10 dias úteis. Os meses 3 a 5 operam em plena capacidade (22 dias úteis). O Mês 6 tem 15 dias úteis para encerramento.</p>
+  <table>
+    <tr class="tbl-title"><td colspan="9">METAS DE ATENDIMENTO POR MÊS</td></tr>
+    <tr><th>Serviço</th><th>Mês 1</th><th>Mês 2</th><th>Mês 3</th><th>Mês 4</th><th>Mês 5</th><th>Mês 6</th><th>TOTAL</th></tr>
+    <tr><td class="td-label" style="background:var(--bl);font-weight:bold;">Dias Úteis de Operação</td><td class="td-center" style="background:var(--bl);">Plan.</td><td class="td-center" style="background:var(--bl);">10</td><td class="td-center" style="background:var(--bl);">22</td><td class="td-center" style="background:var(--bl);">22</td><td class="td-center" style="background:var(--bl);">22</td><td class="td-center" style="background:var(--bl);">15</td><td class="td-center td-green"><strong>91</strong></td></tr>
+    <tr class="alt0"><td class="td-label">Consultas Ginecológicas (20/dia) – 2 consultórios</td><td class="td-center">0</td><td class="td-center">200</td><td class="td-center">440</td><td class="td-center">440</td><td class="td-center">440</td><td class="td-center">300</td><td class="td-center td-green"><strong>1.820</strong></td></tr>
+    <tr class="alt1"><td class="td-label2">Ultrassom (25/dia) – 2 aparelhos Alfamed</td><td class="td-center">0</td><td class="td-center">250</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">375</td><td class="td-center td-green"><strong>2.275</strong></td></tr>
+    <tr class="alt0"><td class="td-label">Mamografia (25/dia) – Mamógrafo Aurora 24×30</td><td class="td-center">0</td><td class="td-center">250</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">375</td><td class="td-center td-green"><strong>2.275</strong></td></tr>
+    <tr class="total"><td>TOTAL ATENDIMENTOS</td><td class="td-center">0</td><td class="td-center">700</td><td class="td-center">1.540</td><td class="td-center">1.540</td><td class="td-center">1.540</td><td class="td-center">1.050</td><td class="td-center"><strong>6.370</strong></td></tr>
+  </table>
+
+  <h1>8. ORÇAMENTO DETALHADO</h1>
+  <p>O orçamento total do projeto é de R$ 4.000.000,00 (três milhões de reais), provenientes de emenda parlamentar. O item 1 contempla a locação do Semirreboque Saúde da Mulher (15 m, totalmente equipado), incluindo todos os aparelhos médicos descritos na seção 5 deste projeto. Os valores definitivos serão estabelecidos após processo licitatório conforme Lei nº 14.133/2021.</p>
+  <table>
+    <tr class="tbl-title"><td colspan="5">ORÇAMENTO ANALÍTICO – EMENDA PARLAMENTAR R$ 4.000.000,00</td></tr>
+    <tr><th>Nº</th><th>Item</th><th>Especificação</th><th>Valor (R$)</th><th>%</th></tr>
+    <tr class="alt0"><td class="td-center td-label">1</td><td><strong>Locação e Operação da Unidade Móvel</strong></td><td>Locação do Semirreboque Saúde da Mulher (15 m × 2,60 m × 4,20 m), equipado com mamógrafo, 2 ultrassons, 2 consultórios ginecológicos, colposcópio digital, bisturi elétrico, recepção, banheiro PcD, combustível e motorista por 6 meses</td><td class="td-center">R$ 750.000,00</td><td class="td-center">25,0%</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">2</td><td><strong>Recursos Humanos</strong></td><td>2 ginecologistas, 1 radiologista, 2 técnicos de radiologia/US, 2 enfermeiras, 2 recepcionistas, 1 coordenador. Inclui encargos e benefícios.</td><td class="td-center">R$ 1.050.000,00</td><td class="td-center">35,0%</td></tr>
+    <tr class="alt0"><td class="td-center td-label">3</td><td><strong>Insumos Médicos e Materiais</strong></td><td>Filmes/consumíveis mamografia, gel para ultrassom, espéculos descartáveis, materiais para colposcopia e biópsia, EPI, materiais de biossegurança</td><td class="td-center">R$ 400.000,00</td><td class="td-center">13,3%</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">4</td><td><strong>Gestão Administrativa</strong></td><td>Coordenação, sistema de agendamento, prontuário eletrônico, laudos, contabilidade e prestação de contas</td><td class="td-center">R$ 300.000,00</td><td class="td-center">10,0%</td></tr>
+    <tr class="alt0"><td class="td-center td-label">5</td><td><strong>Comunicação e Mobilização Social</strong></td><td>Adesivagem personalizada da unidade, campanhas de divulgação, material gráfico, mídia local, parceria com ACS e UBSs</td><td class="td-center">R$ 200.000,00</td><td class="td-center">6,7%</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">6</td><td><strong>Infraestrutura de Apoio</strong></td><td>Geradores próprios, pontos de conexão elétrica, segurança, limpeza, logística e CFTV de apoio externo</td><td class="td-center">R$ 200.000,00</td><td class="td-center">6,7%</td></tr>
+    <tr class="alt0"><td class="td-center td-label">7</td><td><strong>Contingência</strong></td><td>Reserva técnica para imprevistos, reajustes e adequações operacionais</td><td class="td-center">R$ 100.000,00</td><td class="td-center">3,3%</td></tr>
+    <tr class="total"><td colspan="3" style="text-align:right;">TOTAL GERAL</td><td class="td-center">R$ 4.000.000,00</td><td class="td-center">100,0%</td></tr>
+  </table>
+
+  <h1>9. CRONOGRAMA DE DESEMBOLSO FINANCEIRO</h1>
+  <table>
+    <tr class="tbl-title"><td colspan="5">CRONOGRAMA DE DESEMBOLSO FINANCEIRO</td></tr>
+    <tr><th>Período</th><th>Atividades Previstas</th><th>Desembolso (R$)</th><th>% Total</th><th>Acumulado (R$)</th></tr>
+    <tr class="alt0"><td class="td-label td-center"><strong>Mês 1</strong></td><td>Formalização de contratos, licitações, contratação de RH, aquisição de insumos iniciais, implantação do sistema de agendamento e adesivagem da carreta</td><td class="td-center">R$ 500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">R$ 500.000,00</td></tr>
+    <tr class="alt1"><td class="td-label2 td-center"><strong>Mês 2</strong></td><td>Mobilização da carreta, operação piloto (10 dias úteis a plena capacidade: 20 consultas, 25 US e 25 mamografias/dia), ajustes operacionais</td><td class="td-center">R$ 550.000,00</td><td class="td-center">18,3%</td><td class="td-center td-green">R$ 1.050.000,00</td></tr>
+    <tr class="alt0"><td class="td-label td-center"><strong>Mês 3</strong></td><td>Operação plena (22 dias úteis): pagamento de RH, insumos, manutenção e laudos do mês anterior</td><td class="td-center">R$ 500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">R$ 1.550.000,00</td></tr>
+    <tr class="alt1"><td class="td-label2 td-center"><strong>Mês 4</strong></td><td>Operação plena (22 dias úteis): pagamento de RH, insumos, serviços e relatório intermediário</td><td class="td-center">R$ 500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">R$ 2.050.000,00</td></tr>
+    <tr class="alt0"><td class="td-label td-center"><strong>Mês 5</strong></td><td>Operação plena (22 dias úteis): pagamento de RH, insumos, serviços e 4º relatório mensal</td><td class="td-center">R$ 500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">R$ 2.550.000,00</td></tr>
+    <tr class="alt1"><td class="td-label2 td-center"><strong>Mês 6</strong></td><td>Encerramento (15 dias), entrega de laudos pendentes, relatório final, prestação de contas e auditoria</td><td class="td-center">R$ 450.000,00</td><td class="td-center">15,0%</td><td class="td-center td-green">R$ 4.000.000,00</td></tr>
+    <tr class="total"><td colspan="2" style="text-align:right;">TOTAL</td><td class="td-center">R$ 4.000.000,00</td><td class="td-center">100%</td><td class="td-center">R$ 4.000.000,00</td></tr>
+  </table>
+
+  <h1>10. EQUIPE TÉCNICA</h1>
+  <p>A execução do projeto contará com uma equipe multidisciplinar qualificada, capacitada para operar os equipamentos da unidade móvel (Mamógrafo Aurora, Ultrassons Alfamed, Colposcópio DYSIS). Todos os profissionais deverão apresentar registro ativo no respectivo Conselho de Classe (CRM, COREN).</p>
+  <table>
+    <tr class="tbl-title"><td colspan="5">COMPOSIÇÃO DA EQUIPE TÉCNICA</td></tr>
+    <tr><th>Cargo / Função</th><th>Atribuições</th><th>Período</th><th>Remuneração</th><th>Vínculo</th></tr>
+    <tr class="alt0"><td class="td-label"><strong>Médica(o) Ginecologista (2)</strong></td><td>Atendimento ginecológico, colposcopia, biópsia, laudos</td><td class="td-center">Mês 1–6</td><td class="td-center">R$ 40.000/mês cada</td><td class="td-center">CLT/PJ</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Médico(a) Radiologista (1)</strong></td><td>Laudos de US (Alfamed) e mamografia (Aurora)</td><td class="td-center">Mês 2–6</td><td class="td-center">R$ 30.000/mês</td><td class="td-center">CLT/PJ</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Técnico de Radiologia (2)</strong></td><td>Operação do mamógrafo Aurora, US Alfamed, digitalizador CR</td><td class="td-center">Mês 2–6</td><td class="td-center">R$ 10.000/mês cada</td><td class="td-center">CLT</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Enfermeira(o) (2)</strong></td><td>Triagem, acolhimento, preparo para mamografia e US</td><td class="td-center">Mês 2–6</td><td class="td-center">R$ 9.000/mês cada</td><td class="td-center">CLT</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Recepcionista (2)</strong></td><td>Agendamento, acolhimento, documentação</td><td class="td-center">Mês 1–6</td><td class="td-center">R$ 6.000/mês cada</td><td class="td-center">CLT</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Coordenador(a) de Projeto (1)</strong></td><td>Gestão operacional, financeira e relatórios</td><td class="td-center">Mês 1–6</td><td class="td-center">R$ 20.000/mês</td><td class="td-center">CLT/PJ</td></tr>
+  </table>
+
+  <h1>11. CRONOGRAMA DE ATIVIDADES</h1>
+  <h2>Mês 1 – Planejamento e Estruturação</h2>
+  <ul>
+    <li>Formalização dos contratos com operadora da carreta, RH e fornecedores de insumos.</li>
+    <li>Processo licitatório (Lei 14.133/2021): contratação da unidade móvel, equipe e insumos.</li>
+    <li>Contratação e capacitação da equipe médica e técnica nos equipamentos da unidade (Aurora, Alfamed, DYSIS).</li>
+    <li>Definição do roteiro de atendimento pelos bairros de Praia Grande e pontos de conexão elétrica.</li>
+    <li>Adesivagem da unidade com comunicação visual do projeto.</li>
+    <li>Implantação do sistema de agendamento integrado às UBSs e campanha de divulgação inicial.</li>
+  </ul>
+  <h2>Mês 2 – Implantação e Operação Piloto</h2>
+  <ul>
+    <li>Mobilização e posicionamento da carreta no primeiro ponto de atendimento.</li>
+    <li>Testes operacionais de todos os sistemas (elétrico, climatização, conectividade 4G/Wi-Fi, equipamentos).</li>
+    <li>Operação piloto: 10 dias úteis a plena capacidade (20 consultas + 25 US + 25 mamografias/dia).</li>
+    <li>Ajustes operacionais e de fluxo identificados na fase piloto.</li>
+    <li>Intensificação da divulgação e mobilização comunitária via ACS e mídias locais.</li>
+  </ul>
+  <h2>Meses 3, 4 e 5 – Operação Plena</h2>
+  <ul>
+    <li>Operação em capacidade máxima: 22 dias úteis/mês, 70 atendimentos/dia.</li>
+    <li>Mamografias com Mamógrafo Aurora 24×30 KSM, digitalização via CR e impressão em Impressora DRY.</li>
+    <li>Ultrassonografias com 2 aparelhos Alfamed (probes convexa, linear e endocavitária).</li>
+    <li>Consultas ginecológicas com colposcopia digital DYSIS e recursos de bisturi e biópsia.</li>
+    <li>Emissão de laudos via sistema informatizado em até 15 dias úteis.</li>
+    <li>Reuniões mensais de monitoramento com equipe e relatórios de execução financeira.</li>
+  </ul>
+  <h2>Mês 6 – Encerramento e Prestação de Contas</h2>
+  <ul>
+    <li>Conclusão dos atendimentos (15 dias úteis) e encerramento das agendas.</li>
+    <li>Entrega de todos os laudos pendentes de mamografia e US.</li>
+    <li>Elaboração do Relatório Final de Execução Técnica e Financeira.</li>
+    <li>Desmobilização da equipe e devolução da unidade móvel.</li>
+    <li>Prestação de contas ao órgão repassador conforme normativas vigentes.</li>
+    <li>Avaliação de resultados, cobertura e impacto epidemiológico do projeto.</li>
+  </ul>
+
+  <h1>12. MONITORAMENTO E AVALIAÇÃO</h1>
+  <p>O projeto será monitorado mensalmente por meio de indicadores vinculados aos equipamentos e serviços específicos da unidade móvel. Os relatórios mensais deverão ser encaminhados ao órgão responsável pela emenda nos prazos estabelecidos no convênio/termo de transferência.</p>
+  <table>
+    <tr class="tbl-title"><td colspan="4">INDICADORES DE MONITORAMENTO E AVALIAÇÃO</td></tr>
+    <tr><th>Indicador</th><th>Descrição</th><th>Meta</th><th>Fonte de Verificação</th></tr>
+    <tr class="alt0"><td class="td-label"><strong>Mamografias realizadas (Aurora 24×30)</strong></td><td>Número de mamografias digitalizadas com laudo</td><td class="td-center td-green">2.275 exames em 6 meses</td><td class="td-center">Relatório mensal</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Ultrassonografias realizadas (Alfamed)</strong></td><td>Número de exames de US realizados (2 aparelhos)</td><td class="td-center td-green">2.275 exames em 6 meses</td><td class="td-center">Relatório mensal</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Consultas ginecológicas</strong></td><td>Número de consultas realizadas (2 consultórios)</td><td class="td-center td-green">1.820 consultas em 6 meses</td><td class="td-center">Relatório mensal</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Total atendimentos</strong></td><td>Soma de todos os procedimentos</td><td class="td-center td-green">6.370 em 6 meses</td><td class="td-center">Relatório mensal</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Taxa de execução financeira</strong></td><td>% do recurso desembolsado conforme cronograma</td><td class="td-center td-green">≥ 90% por mês</td><td class="td-center">Balancete mensal</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Laudos entregues em 15 dias</strong></td><td>% laudos emitidos até 15 dias pós exame</td><td class="td-center td-green">100%</td><td class="td-center">Sistema de laudos</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Satisfação do usuário</strong></td><td>% atendimentos com avaliação positiva</td><td class="td-center td-green">≥ 85%</td><td class="td-center">Formulário de avaliação</td></tr>
+  </table>
+
+  <h1>13. PRESTAÇÃO DE CONTAS E CONFORMIDADE LEGAL</h1>
+  <p>A execução financeira obedecerá às normas estabelecidas pela Lei Federal nº 14.133/2021 (Nova Lei de Licitações) e demais regulamentações aplicáveis. A prestação de contas incluirá:</p>
+  <ul>
+    <li>Notas fiscais e recibos de todos os pagamentos realizados.</li>
+    <li>Comprovantes de execução (relatórios de produção com número de exames por equipamento).</li>
+    <li>Registros de utilização dos equipamentos médicos (Aurora, Alfamed, DYSIS).</li>
+    <li>Extratos bancários da conta específica do projeto.</li>
+    <li>Relatórios técnicos mensais e relatório final de execução.</li>
+    <li>Comprovante de recolhimento de encargos sociais e tributos.</li>
+    <li>Pesquisa de satisfação dos usuários atendidos.</li>
+  </ul>
+  <p>Os recursos serão mantidos em conta bancária específica, sendo vedada qualquer movimentação para finalidades distintas das previstas neste projeto.</p>
+
+  <h1>14. CONSIDERAÇÕES FINAIS</h1>
+  <p>A Carreta da Saúde da Mulher de Praia Grande representa um investimento estratégico de alto impacto social, reunindo em uma única unidade móvel de 15 metros toda a estrutura necessária para o rastreamento e diagnóstico precoce de patologias ginecológicas e mamárias: 2 consultórios ginecológicos equipados com colposcópio digital DYSIS e bisturi elétrico, 1 sala dedicada de mamografia com equipamento Aurora 24×30 KSM, e 1 consultório de ultrassonografia com 2 aparelhos Alfamed e probes multifuncionais.</p>
+  <p>Com uma meta de 6.370 atendimentos em 6 meses e custo médio de R$ 627,94 por atendimento, o projeto oferece uma relação custo-benefício altamente competitiva para o setor de saúde pública, considerando a infraestrutura completa incluída: climatização individual por ambiente, conectividade 4G/5G e Wi-Fi, plataforma de acessibilidade PcD, câmeras de segurança, iluminação LED e toda a logística de mobilidade.</p>
+  <p>O projeto está alinhado às diretrizes do Programa Nacional de Controle do Câncer do Colo do Útero e de Mama (VIVA MULHER) e representa uma ação concreta de promoção da equidade e da integralidade na atenção à saúde da mulher no município de Praia Grande.</p>
+
+</div><!-- /projeto -->
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 2 – RESUMO EXECUTIVO
+     ══════════════════════════════════════════════════════════════ -->
+<div id="resumo" class="tab-content">
+  <div class="xls-title">RESUMO EXECUTIVO – CARRETA DA SAÚDE DA MULHER</div>
+  <div class="xls-sub">Emenda Parlamentar R$ 4.000.000,00 &nbsp;|&nbsp; Prazo: 6 meses &nbsp;|&nbsp; Meta: 6.370 atendimentos</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-lbl" style="background:var(--bd);">VALOR TOTAL</div><div class="kpi-num">R$ 4.000.000,00</div></div>
+    <div class="kpi-card"><div class="kpi-lbl" style="background:var(--bm);">DURAÇÃO</div><div class="kpi-num">6 meses</div></div>
+    <div class="kpi-card"><div class="kpi-lbl" style="background:var(--gd);">TOTAL ATENDIMENTOS</div><div class="kpi-num">6.370</div></div>
+    <div class="kpi-card"><div class="kpi-lbl" style="background:var(--bm);">CUSTO MÉDIO/ATEND.</div><div class="kpi-num">R$ 627,94</div></div>
+  </div>
+
+  <div class="xls-section">
+    <table>
+      <tr class="tbl-title"><td colspan="2">IDENTIFICAÇÃO DO PROJETO</td></tr>
+      <tr class="alt0"><td class="td-label" style="width:220px;">Programa</td><td>Carreta da Saúde da Mulher – Praia Grande/SP</td></tr>
+      <tr class="alt1"><td class="td-label2">Emenda Parlamentar</td><td>Emenda Parlamentar Federal</td></tr>
+      <tr class="alt0"><td class="td-label">Município</td><td>Praia Grande – SP</td></tr>
+      <tr class="alt1"><td class="td-label2">Prazo de Execução</td><td>6 (seis) meses</td></tr>
+      <tr class="alt0"><td class="td-label">População-Alvo Estimada</td><td>~165.000 mulheres residentes</td></tr>
+      <tr class="alt1"><td class="td-label2">Início Previsto</td><td>1 mês após a liberação dos recursos</td></tr>
+      <tr class="alt0"><td class="td-label">Responsável pelo Projeto</td><td>Prefeitura Municipal de Praia Grande/SP</td></tr>
+      <tr class="alt1"><td class="td-label2">Legislação</td><td>Lei Federal nº 14.133/2021 (Nova Lei de Licitações)</td></tr>
+    </table>
+  </div>
+
+  <div class="xls-section">
+    <table>
+      <tr class="tbl-title"><td colspan="3">SERVIÇOS OFERECIDOS E CAPACIDADE DIÁRIA</td></tr>
+      <tr><th>Serviço</th><th>Capacidade</th><th>Descrição</th></tr>
+      <tr class="alt0"><td><strong>Consultas Ginecológicas</strong></td><td class="td-center" style="color:var(--gd);font-weight:bold;">20 atend./dia</td><td>Papanicolau, exame físico, orientações</td></tr>
+      <tr class="alt1"><td><strong>Ultrassonografia</strong></td><td class="td-center" style="color:var(--gd);font-weight:bold;">25 exames/dia</td><td>Transvaginal, abdominal, obstétrica, mamas</td></tr>
+      <tr class="alt0"><td><strong>Mamografia Digital</strong></td><td class="td-center" style="color:var(--gd);font-weight:bold;">25 exames/dia</td><td>Bilateral CC e MLO, laudo em até 15 dias</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 3 – METAS DE ATENDIMENTO
+     ══════════════════════════════════════════════════════════════ -->
+<div id="metas" class="tab-content">
+  <div class="xls-title">METAS DE ATENDIMENTO – CARRETA DA SAÚDE DA MULHER</div>
+  <table>
+    <tr class="tbl-title"><td colspan="9">METAS DE ATENDIMENTO POR MÊS</td></tr>
+    <tr><th>Serviço / Período</th><th>Mês 1</th><th>Mês 2</th><th>Mês 3</th><th>Mês 4</th><th>Mês 5</th><th>Mês 6</th><th>TOTAL</th><th>% do Total</th></tr>
+    <tr><td class="td-label" style="background:var(--bl);"><strong>Dias Úteis de Operação</strong></td>
+        <td class="td-center" style="background:var(--bl);">(Planejamento)</td><td class="td-center" style="background:var(--bl);">10 dias</td>
+        <td class="td-center" style="background:var(--bl);">22 dias</td><td class="td-center" style="background:var(--bl);">22 dias</td>
+        <td class="td-center" style="background:var(--bl);">22 dias</td><td class="td-center" style="background:var(--bl);">15 dias</td>
+        <td class="td-center td-green"><strong>91 dias</strong></td><td></td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Consultas Ginecológicas (20/dia)</strong></td>
+        <td class="td-center">0</td><td class="td-center">200</td><td class="td-center">440</td><td class="td-center">440</td><td class="td-center">440</td><td class="td-center">300</td>
+        <td class="td-center td-green"><strong>1.820</strong></td><td class="td-center" style="background:var(--gl);">28,6%</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Ultrassonografia (25/dia)</strong></td>
+        <td class="td-center">0</td><td class="td-center">250</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">375</td>
+        <td class="td-center td-green"><strong>2.275</strong></td><td class="td-center" style="background:var(--gl);">35,7%</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Mamografia Digital (25/dia)</strong></td>
+        <td class="td-center">0</td><td class="td-center">250</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">550</td><td class="td-center">375</td>
+        <td class="td-center td-green"><strong>2.275</strong></td><td class="td-center" style="background:var(--gl);">35,7%</td></tr>
+    <tr class="total"><td><strong>TOTAL ATENDIMENTOS</strong></td>
+        <td class="td-center">0</td><td class="td-center">700</td><td class="td-center">1.540</td><td class="td-center">1.540</td><td class="td-center">1.540</td><td class="td-center">1.050</td>
+        <td class="td-center"><strong>6.370</strong></td><td class="td-center">100,0%</td></tr>
+  </table>
+
+  <div style="margin:20px 0 8px;font-weight:bold;color:var(--bd);">NOTAS E PREMISSAS</div>
+  <div class="note">• Mês 1: Planejamento, licitações, contratos e estruturação logística (sem atendimentos).</div>
+  <div class="note">• Mês 2: Operação piloto com 10 dias úteis a plena capacidade diária (20 consultas, 25 US, 25 mamografias).</div>
+  <div class="note">• Meses 3–5: Operação plena com 22 dias úteis mensais.</div>
+  <div class="note">• Mês 6: Encerramento operacional (15 dias úteis) e início da prestação de contas.</div>
+  <div class="note">• Laudos de mamografia: emitidos em até 15 dias úteis após a realização do exame.</div>
+  <div class="note">• Custo médio por atendimento: R$ 4.000.000 ÷ 6.370 atendimentos = R$ 627,94/atendimento.</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 4 – ORÇAMENTO
+     ══════════════════════════════════════════════════════════════ -->
+<div id="orcamento" class="tab-content">
+  <div class="xls-title">ORÇAMENTO ANALÍTICO – EMENDA PARLAMENTAR R$ 4.000.000,00</div>
+  <table>
+    <tr><th>Nº</th><th>Item / Categoria</th><th>Especificação / Descrição</th><th>Valor (R$)</th><th>% do Total</th></tr>
+    <tr class="alt0"><td class="td-center td-label">1</td><td><strong>Locação e Operação da Carreta</strong></td><td>Veículo equipado (mamógrafo digital, US, consultório), combustível, motorista e manutenção preventiva por 6 meses</td><td class="td-center">750.000,00</td><td class="td-center">25,0%</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">2</td><td><strong>Recursos Humanos</strong></td><td>2 ginecologistas (R$ 40k/mês cada), 1 radiologista (R$ 30k/mês), 2 técnicos de radiologia (R$ 10k/mês cada), 2 enfermeiras (R$ 9k/mês cada), 2 recepcionistas (R$ 6k/mês cada), 1 coordenador (R$ 20k/mês). Inclui encargos.</td><td class="td-center">1.050.000,00</td><td class="td-center">35,0%</td></tr>
+    <tr class="alt0"><td class="td-center td-label">3</td><td><strong>Insumos Médicos e Materiais</strong></td><td>Luvas, espéculos, gel US, filmes/impressão mamografia, materiais de biossegurança e EPI</td><td class="td-center">400.000,00</td><td class="td-center">13,3%</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">4</td><td><strong>Gestão Administrativa</strong></td><td>Coordenação, sistema de agendamento, prontuário eletrônico, contabilidade e prestação de contas</td><td class="td-center">300.000,00</td><td class="td-center">10,0%</td></tr>
+    <tr class="alt0"><td class="td-center td-label">5</td><td><strong>Comunicação e Mobilização Social</strong></td><td>Campanhas de divulgação, material gráfico, mídia local, parceria com ACS e UBSs</td><td class="td-center">200.000,00</td><td class="td-center">6,7%</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">6</td><td><strong>Infraestrutura de Apoio</strong></td><td>Tendas, geradores, segurança, limpeza, banheiros químicos e logística</td><td class="td-center">200.000,00</td><td class="td-center">6,7%</td></tr>
+    <tr class="alt0"><td class="td-center td-label">7</td><td><strong>Contingência (3,3%)</strong></td><td>Reserva técnica para imprevistos e reajustes operacionais</td><td class="td-center">100.000,00</td><td class="td-center">3,3%</td></tr>
+    <tr class="total"><td colspan="3" style="text-align:right;padding-right:20px;">TOTAL GERAL</td><td class="td-center"><strong>4.000.000,00</strong></td><td class="td-center">100,0%</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 5 – DESEMBOLSO FINANCEIRO
+     ══════════════════════════════════════════════════════════════ -->
+<div id="desembolso" class="tab-content">
+  <div class="xls-title">CRONOGRAMA DE DESEMBOLSO FINANCEIRO – R$ 4.000.000,00</div>
+  <table>
+    <tr><th>Período</th><th>Atividades Principais</th><th>Desembolso (R$)</th><th>% Total</th><th>Acumulado (R$)</th><th>% Acum.</th><th>Status</th></tr>
+    <tr class="alt0"><td class="td-label td-center"><strong>Mês 1</strong></td><td>Formalização de contratos, licitações, contratação de RH, aquisição de insumos iniciais, implantação do sistema de agendamento</td><td class="td-center">500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">500.000,00</td><td class="td-center" style="background:var(--gl);">16,7%</td><td class="td-center">Planejado</td></tr>
+    <tr class="alt1"><td class="td-label2 td-center"><strong>Mês 2</strong></td><td>Mobilização da carreta, operação piloto (10 dias úteis), ajustes operacionais</td><td class="td-center">550.000,00</td><td class="td-center">18,3%</td><td class="td-center td-green">1.050.000,00</td><td class="td-center" style="background:var(--gl);">35,0%</td><td class="td-center">Planejado</td></tr>
+    <tr class="alt0"><td class="td-label td-center"><strong>Mês 3</strong></td><td>Operação plena (22 dias úteis): pagamento de RH, insumos, manutenção e laudos</td><td class="td-center">500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">1.550.000,00</td><td class="td-center" style="background:var(--gl);">51,7%</td><td class="td-center">Planejado</td></tr>
+    <tr class="alt1"><td class="td-label2 td-center"><strong>Mês 4</strong></td><td>Operação plena (22 dias úteis): pagamento de RH, insumos, serviços e relatório intermediário</td><td class="td-center">500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">2.050.000,00</td><td class="td-center" style="background:var(--gl);">68,3%</td><td class="td-center">Planejado</td></tr>
+    <tr class="alt0"><td class="td-label td-center"><strong>Mês 5</strong></td><td>Operação plena (22 dias úteis): pagamento de RH, insumos, serviços e 4º relatório mensal</td><td class="td-center">500.000,00</td><td class="td-center">16,7%</td><td class="td-center td-green">2.550.000,00</td><td class="td-center" style="background:var(--gl);">85,0%</td><td class="td-center">Planejado</td></tr>
+    <tr class="alt1"><td class="td-label2 td-center"><strong>Mês 6</strong></td><td>Encerramento (15 dias), entrega de laudos pendentes, relatório final, prestação de contas e auditoria</td><td class="td-center">450.000,00</td><td class="td-center">15,0%</td><td class="td-center td-green">4.000.000,00</td><td class="td-center" style="background:var(--gl);">100,0%</td><td class="td-center">Planejado</td></tr>
+    <tr class="total"><td colspan="2" style="text-align:right;padding-right:12px;">TOTAL GERAL</td><td class="td-center"><strong>4.000.000,00</strong></td><td class="td-center">100,0%</td><td class="td-center"><strong>4.000.000,00</strong></td><td class="td-center">100,0%</td><td></td></tr>
+  </table>
+
+  <div style="margin:24px 0 8px;" class="xls-sub">DESEMBOLSO ESTIMADO POR RUBRICA E MÊS (R$)</div>
+  <table>
+    <tr><th>Rubrica</th><th>Mês 1</th><th>Mês 2</th><th>Mês 3</th><th>Mês 4</th><th>Mês 5</th><th>Mês 6</th><th>TOTAL</th></tr>
+    <tr class="alt0"><td class="td-label"><strong>Locação/Operação Carreta</strong></td><td class="td-center">0</td><td class="td-center">150.000</td><td class="td-center">150.000</td><td class="td-center">150.000</td><td class="td-center">150.000</td><td class="td-center">150.000</td><td class="td-center td-green">750.000</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Recursos Humanos</strong></td><td class="td-center">175.000</td><td class="td-center">175.000</td><td class="td-center">175.000</td><td class="td-center">175.000</td><td class="td-center">175.000</td><td class="td-center">175.000</td><td class="td-center td-green">1.050.000</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Insumos Médicos</strong></td><td class="td-center">200.000</td><td class="td-center">50.000</td><td class="td-center">50.000</td><td class="td-center">50.000</td><td class="td-center">50.000</td><td class="td-center">0</td><td class="td-center td-green">400.000</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Gestão Administrativa</strong></td><td class="td-center">100.000</td><td class="td-center">50.000</td><td class="td-center">50.000</td><td class="td-center">50.000</td><td class="td-center">50.000</td><td class="td-center">0</td><td class="td-center td-green">300.000</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Comunicação/Mobilização</strong></td><td class="td-center">25.000</td><td class="td-center">75.000</td><td class="td-center">50.000</td><td class="td-center">25.000</td><td class="td-center">25.000</td><td class="td-center">0</td><td class="td-center td-green">200.000</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Infraestrutura de Apoio</strong></td><td class="td-center">0</td><td class="td-center">40.000</td><td class="td-center">40.000</td><td class="td-center">40.000</td><td class="td-center">40.000</td><td class="td-center">40.000</td><td class="td-center td-green">200.000</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Contingência</strong></td><td class="td-center">0</td><td class="td-center">10.000</td><td class="td-center">25.000</td><td class="td-center">10.000</td><td class="td-center">10.000</td><td class="td-center">45.000</td><td class="td-center td-green">100.000</td></tr>
+    <tr class="subtot"><td><strong>TOTAL</strong></td><td class="td-center">500.000</td><td class="td-center">550.000</td><td class="td-center">500.000</td><td class="td-center">500.000</td><td class="td-center">500.000</td><td class="td-center">450.000</td><td class="td-center" style="background:var(--gd);">4.000.000</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 6 – MONITORAMENTO
+     ══════════════════════════════════════════════════════════════ -->
+<div id="monitoramento" class="tab-content">
+  <div class="xls-title">PLANILHA DE MONITORAMENTO MENSAL</div>
+  <p style="margin:10px 0 16px;font-size:10pt;color:#555;">As células em <span style="background:#FFFF00;padding:2px 8px;border:1px solid #ccc;">amarelo</span> devem ser preenchidas mensalmente com os valores realizados.</p>
+  <table>
+    <tr><th>Indicador</th><th>Meta Total</th><th>Meta/Mês</th><th>Mês 1</th><th>Mês 2</th><th>Mês 3</th><th>Mês 4</th><th>Mês 5</th><th>Mês 6</th><th>REALIZADO</th><th>% Meta</th></tr>
+    <tr class="alt0"><td class="td-label"><strong>Consultas Ginecológicas realizadas</strong></td><td class="td-center" style="background:var(--bl);color:var(--bd);font-weight:bold;">1.820</td><td class="td-center" style="background:var(--bp);">304</td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="td-center td-green">—</td><td class="td-center" style="background:var(--gl);">—</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Ultrassonografias realizadas</strong></td><td class="td-center" style="background:var(--bl);color:var(--bd);font-weight:bold;">2.275</td><td class="td-center" style="background:var(--bp);">379</td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="td-center td-green">—</td><td class="td-center" style="background:var(--gl);">—</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Mamografias realizadas</strong></td><td class="td-center" style="background:var(--bl);color:var(--bd);font-weight:bold;">2.275</td><td class="td-center" style="background:var(--bp);">379</td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="td-center td-green">—</td><td class="td-center" style="background:var(--gl);">—</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Total Atendimentos</strong></td><td class="td-center" style="background:var(--bl);color:var(--bd);font-weight:bold;">6.370</td><td class="td-center" style="background:var(--bp);">1.062</td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="td-center td-green">—</td><td class="td-center" style="background:var(--gl);">—</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Desembolso financeiro (R$)</strong></td><td class="td-center" style="background:var(--bl);color:var(--bd);font-weight:bold;">4.000.000</td><td class="td-center" style="background:var(--bp);">500.000</td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="td-center td-green">—</td><td class="td-center" style="background:var(--gl);">—</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Laudos entregues em até 15 dias (%)</strong></td><td class="td-center" style="background:var(--bl);color:var(--bd);">100%</td><td class="td-center" style="background:var(--bp);">100%</td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="td-center td-green">—</td><td class="td-center" style="background:var(--gl);">—</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Satisfação dos usuários (%)</strong></td><td class="td-center" style="background:var(--bl);color:var(--bd);">≥ 85%</td><td class="td-center" style="background:var(--bp);">≥ 85%</td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="yellow-cell"> </td><td class="td-center td-green">—</td><td class="td-center" style="background:var(--gl);">—</td></tr>
+  </table>
+
+  <div style="margin:20px 0 8px;" class="xls-sub">LEGENDA E INSTRUÇÕES DE PREENCHIMENTO</div>
+  <div class="note">• Células amarelas: insira os valores realizados mensalmente para acompanhamento automático.</div>
+  <div class="note">• Coluna REALIZADO: soma automática dos meses. Coluna % Meta: execução vs. meta total.</div>
+  <div class="note">• Indicadores financeiros: inserir valores em R$ (reais).</div>
+  <div class="note">• Relatórios mensais devem ser enviados ao órgão repassador até o 5º dia útil do mês seguinte.</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 7 – EQUIPE TÉCNICA
+     ══════════════════════════════════════════════════════════════ -->
+<div id="equipe" class="tab-content">
+  <div class="xls-title">COMPOSIÇÃO DA EQUIPE TÉCNICA – CARRETA DA SAÚDE DA MULHER</div>
+  <table>
+    <tr><th>Cargo / Função</th><th>Qtd</th><th>Atribuições</th><th>Período</th><th>Rem. Mensal (R$)</th><th>Vínculo</th><th>Total Projeto (R$)</th></tr>
+    <tr class="alt0"><td class="td-label"><strong>Médica(o) Ginecologista</strong></td><td class="td-center">2</td><td>Atendimento ginecológico, coleta de Papanicolau, laudos</td><td class="td-center">Mês 1–6 (6 meses)</td><td class="td-center">40.000,00</td><td class="td-center">CLT/PJ</td><td class="td-center td-green">480.000,00</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Médico(a) Radiologista</strong></td><td class="td-center">1</td><td>Laudos de ultrassonografia e mamografia</td><td class="td-center">Mês 2–6 (5 meses)</td><td class="td-center">30.000,00</td><td class="td-center">CLT/PJ</td><td class="td-center td-green">150.000,00</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Técnico de Radiologia/US</strong></td><td class="td-center">2</td><td>Operação do mamógrafo e do ultrassom, preparo dos exames</td><td class="td-center">Mês 2–6 (5 meses)</td><td class="td-center">10.000,00</td><td class="td-center">CLT</td><td class="td-center td-green">100.000,00</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Enfermeira(o)</strong></td><td class="td-center">2</td><td>Triagem, acolhimento, preparo do paciente e apoio clínico</td><td class="td-center">Mês 2–6 (5 meses)</td><td class="td-center">9.000,00</td><td class="td-center">CLT</td><td class="td-center td-green">90.000,00</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Recepcionista / ACS</strong></td><td class="td-center">2</td><td>Agendamento, acolhimento, documentação e fluxo de pacientes</td><td class="td-center">Mês 1–6 (6 meses)</td><td class="td-center">6.000,00</td><td class="td-center">CLT</td><td class="td-center td-green">72.000,00</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Coordenador(a) de Projeto</strong></td><td class="td-center">1</td><td>Gestão operacional, financeira e relatórios de execução</td><td class="td-center">Mês 1–6 (6 meses)</td><td class="td-center">20.000,00</td><td class="td-center">CLT/PJ</td><td class="td-center td-green">120.000,00</td></tr>
+    <tr class="subtot"><td colspan="6" style="text-align:right;padding-right:12px;">SUBTOTAL SALÁRIOS BRUTOS</td><td class="td-center">1.012.000,00</td></tr>
+    <tr class="alt0"><td colspan="6" style="text-align:right;padding-right:12px;">Encargos e benefícios (estimativa)</td><td class="td-center">38.000,00</td></tr>
+    <tr class="total"><td colspan="6" style="text-align:right;padding-right:12px;"><strong>TOTAL RH (ITEM 2 DO ORÇAMENTO)</strong></td><td class="td-center"><strong>1.050.000,00</strong></td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABA 8 – ESPECIFICAÇÕES TÉCNICAS
+     ══════════════════════════════════════════════════════════════ -->
+<div id="specs" class="tab-content">
+  <div class="xls-title">ESPECIFICAÇÕES TÉCNICAS – SEMIRREBOQUE SAÚDE DA MULHER</div>
+  <div class="xls-sub">Proposta Comercial – ATHOS BRASIL &nbsp;|&nbsp; Bauru, 12 de Junho de 2026</div>
+
+  <div style="margin:16px 0 4px;" class="xls-sub">DIMENSÕES E ESTRUTURA FÍSICA</div>
+  <table>
+    <tr class="alt0"><td class="td-label" style="width:220px;"><strong>Comprimento total</strong></td><td>15,00 metros</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Largura externa</strong></td><td>2,60 metros</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Altura do baú</strong></td><td>4,20 metros (do chão ao teto)</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Eixos</strong></td><td>2 eixos com suspensão pneumática independente</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Compatibilidade</strong></td><td>Cavalos mecânicos truck 4×2 e 6×2</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Estabilização</strong></td><td>4 pés de apoio tipo sapatas de nivelamento (2 frontais + 2 traseiros)</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Estrutura</strong></td><td>Aço galvanizado + revestimento externo alumínio (mín. 1 mm)</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Revestimento interno</strong></td><td>Painéis ACM 3 mm branco com isolamento termoacústico em poliestireno</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Piso</strong></td><td>Compensado naval 15 mm + alumínio xadrez antiderrapante</td></tr>
+  </table>
+
+  <div style="margin:20px 0 4px;" class="xls-sub">AMBIENTES INTERNOS E CLIMATIZAÇÃO</div>
+  <table>
+    <tr><th>Ambiente</th><th>Qtd</th><th>Climatização</th><th>Principais Equipamentos Inclusos</th></tr>
+    <tr class="alt0"><td class="td-label"><strong>Sala de Mamografia</strong></td><td class="td-center">1</td><td class="td-center">Split 18.000 BTU</td><td>Mamógrafo Aurora 24×30 KSM, Impressora DRY, Digitalizador CR, cuba inox, trocador</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Consultório Ginecológico 01</strong></td><td class="td-center">1</td><td class="td-center">Split 12.000 BTU</td><td>Maca ginecológica, mocho, mesa retrátil, cadeira, cuba de canto, escada 2 degraus</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Consultório Ginecológico 02</strong></td><td class="td-center">1</td><td class="td-center">Split 12.000 BTU</td><td>Maca ginecológica, mocho, mesa retrátil, cadeira, cuba de canto, escada 2 degraus</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Consultório Ginecologia e Ultrassom</strong></td><td class="td-center">1</td><td class="td-center">Split 18.000 BTU</td><td>2× Ultrassom Alfamed LCD 8,4'' (probes: 3C-A, L741, 6V1), maca, mocho, armário aéreo, impressora</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Sala de Coleta</strong></td><td class="td-center">1</td><td class="td-center">Split 12.000 BTU</td><td>Mobiliário, cuba inox, armário aéreo, apoio de braço para coleta</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Recepção e Espera</strong></td><td class="td-center">1</td><td class="td-center">Split 36.000 BTU</td><td>8 cadeiras, TV 32'', 3 cadeiras rodízio, mesa, bebedouro</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Banheiro com Acessibilidade</strong></td><td class="td-center">1</td><td class="td-center">Exaustor</td><td>Cuba bica alta, barras PcD, vaso sanitário, kit higiene completo</td></tr>
+  </table>
+
+  <div style="margin:20px 0 4px;" class="xls-sub">LISTA COMPLETA DE EQUIPAMENTOS MÉDICOS INCLUSOS</div>
+  <table>
+    <tr><th>Nº</th><th>Equipamento</th><th colspan="2">Especificação</th><th>Marca/Ref.</th><th>Qtd</th></tr>
+    <tr class="alt0"><td class="td-center td-label">1</td><td><strong>Mamógrafo Analógico Aurora 24×30 KSM</strong></td><td colspan="2">Mamografia bilateral CC e MLO, campo completo para rastreamento</td><td class="td-center">IT 1</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">2</td><td><strong>Impressora DRY</strong></td><td colspan="2">Impressão direta de imagens sem processo químico</td><td class="td-center">Alfamed</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt0"><td class="td-center td-label">3</td><td><strong>Digitalizador CR</strong></td><td colspan="2">Leitura e digitalização de placas radiográficas</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">4</td><td><strong>Ultrassom LCD Touchscreen 8,4''</strong></td><td colspan="2">Bivolt. Probes: convexa 3C-A, linear L741, endocavitária 6V1. Acompanha E2 Trolley.</td><td class="td-center">Alfamed</td><td class="td-center td-green">2</td></tr>
+    <tr class="alt0"><td class="td-center td-label">5</td><td><strong>Colposcópio Digital DYSIS</strong></td><td colspan="2">Alta resolução para rastreamento cervical ampliado. Bivolt.</td><td class="td-center">DYSIS</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">6</td><td><strong>Bisturi Eletrônico Microprocessado</strong></td><td colspan="2">Eletrocirurgia de alta precisão para procedimentos ginecológicos</td><td class="td-center">Precision/Deltronix</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt0"><td class="td-center td-label">7</td><td><strong>Pistola para Biópsia Pro-Mag Ultra</strong></td><td colspan="2">Dispositivo semiautomático para biópsia de tecidos</td><td class="td-center">Argon</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">8</td><td><strong>Mesas Auxiliares Hospitalares Inox</strong></td><td colspan="2">40×60×80 cm – apoio em procedimentos clínicos</td><td class="td-center">—</td><td class="td-center td-green">3</td></tr>
+    <tr class="alt0"><td class="td-center td-label">9</td><td><strong>Balança Eletrônica Antropométrica</strong></td><td colspan="2">Digital com estadiômetro para peso e altura</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">10</td><td><strong>Aparelho de Pressão Digital</strong></td><td colspan="2">Com braçadeira para adultos</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt0"><td class="td-center td-label">11</td><td><strong>Estetoscópio adulto e infantil</strong></td><td colspan="2">Uso clínico em consultas e triagem</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+    <tr class="alt1"><td class="td-center td-label2">12</td><td><strong>Termômetro Digital Infravermelho</strong></td><td colspan="2">Medição sem contato. Para triagem.</td><td class="td-center">—</td><td class="td-center td-green">1</td></tr>
+  </table>
+
+  <div style="margin:20px 0 4px;" class="xls-sub">INFRAESTRUTURA, TECNOLOGIA E SEGURANÇA</div>
+  <table>
+    <tr><th style="width:180px;">Item</th><th>Descrição</th></tr>
+    <tr class="alt0"><td class="td-label"><strong>Conectividade</strong></td><td>Rede Wi-Fi interna + 4G/5G + Satélite + LAN. Cabeamento estruturado em todos os ambientes.</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Sistema Elétrico</strong></td><td>QDG com disjuntores, voltímetro, extensão 50 m PP, iluminação LED interna e externa, luzes de emergência.</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Câmeras de Segurança</strong></td><td>Sistema HD com visão noturna para monitoramento externo da unidade em operação.</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Combate a Incêndio</strong></td><td>2 extintores ABC 4 kg (classes A, B e C – pó químico seco monofosfato de amônia).</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Acessibilidade PcD</strong></td><td>Plataforma elevatória ORTOBRAS (NBR 9.050), banheiro adaptado, barras de apoio, porta maca.</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Toldo Lateral</strong></td><td>Cobertura tipo tenda em lona Durasol de alta resistência na lateral direita (toda a extensão).</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Porta-Palco</strong></td><td>Abertura/fechamento hidráulico automatizado. Interior revestido em compensado naval + vinil 2 mm.</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Comunicação Visual</strong></td><td>Adesivagem em plotagem de alta definição (arte fornecida pelo contratante).</td></tr>
+    <tr class="alt0"><td class="td-label"><strong>Garantia de Fabricação</strong></td><td>12 meses (conforme proposta comercial do fabricante).</td></tr>
+    <tr class="alt1"><td class="td-label2"><strong>Prazo de Entrega</strong></td><td>Até 90 dias após a assinatura do contrato (ATHOS BRASIL).</td></tr>
+  </table>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
